@@ -1,0 +1,26 @@
+[package]
+name = "downkit"
+version = "0.1.0"
+edition = "2024"
+# 与 ferrole 系列其他 crate 统一。
+rust-version = "1.98"
+description = "Policy-free resumable HTTP download queue: Range/If-Range resume, backoff retry, progress events, sha256 verification"
+license = "MIT OR Apache-2.0"
+authors = ["Liangdi <wu@liangdi.me>"]
+repository = "https://github.com/ferrole/downkit"
+keywords = ["download", "resume", "http", "queue"]
+categories = ["network-programming"]
+readme = "README.md"
+
+[dependencies]
+reqwest = { version = "0.13", default-features = false, features = [
+    "json",
+    "rustls",
+    "blocking",
+] }
+serde = { version = "1", features = ["derive"] }
+# 仅用 rt + time：worker 线程内建 current-thread runtime，为的是
+# 「每块读超时」（见 lib.rs worker_loop 注释）。
+tokio = { version = "1", features = ["rt", "time"] }
+serde_json = "1"
+sha2 = "0.11"
