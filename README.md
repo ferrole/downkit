@@ -43,6 +43,42 @@ for ev in rx {
 }
 ```
 
+## 命令行 `dk`
+
+仓库自带命令行下载器 `dk`，单独发布为 `downkit-cli` 包（源码在 [cli/](cli/)，
+传输全交给本库），控制台读数对齐 aria2：单行原地刷新的进度、周期性摘要、结束时
+的结果表；Ctrl-C 优雅停机，重跑同一条命令即续传。clap 这类只有 CLI 用得上的
+依赖都在 `downkit-cli` 里，本库的依赖图不受影响——所以装 `dk` 要用
+`cargo install downkit-cli`，`cargo install downkit` 只有库、装不出命令。
+
+```console
+$ cargo install downkit-cli         # 从源码仓库安装：cargo install --git <仓库地址> downkit-cli
+$ dk https://example.com/core.zip
+
+11/29 22:15:04 [NOTICE] GID#cb9403 - Download has started.
+ *** Download Progress Summary as of Sun Nov 29 22:15:05 2026 *** 
+===============================================================================
+[#cb9403 640KiB/6.0MiB(10%) DL:539KiB ETA:10s]
+FILE: /home/me/core.zip
+-------------------------------------------------------------------------------
+
+[#cb9403 1.1MiB/6.0MiB(19%) DL:559KiB ETA:8s]        ← 每秒原地刷新
+
+11/29 22:15:13 [NOTICE] Download complete: /home/me/core.zip
+
+Download Results:
+gid   |stat|avg speed  |path/URI
+======+====+===========+=======================================================
+cb9403|OK  |   665KiB/s|/home/me/core.zip
+
+Status Legend:
+(OK):download completed.
+```
+
+选项名沿用 aria2 里语义相同的那些（`-o`、`-d`、`-i`、`-j`、`-m`、`--header`、
+`--all-proxy`、`--sha256` 等），退出码也沿用 aria2 的约定。完整列表见
+[cli/README.md](cli/README.md) 或 `dk --help`。
+
 ## 断点续传语义
 
 - 现场 = `<dest>.part` + `<dest>.part.ctrl.json`（实际文件名形如

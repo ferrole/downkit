@@ -1,0 +1,48 @@
+[package]
+name = "downkit-cli"
+version = "0.1.0"
+edition = "2024"
+# 与 ferrole 系列其他 crate 统一。
+rust-version = "1.98"
+description = "`dk` command line downloader built on downkit: resumable batch downloads with an aria2-style console readout"
+license = "MIT OR Apache-2.0"
+authors = ["Liangdi <wu@liangdi.me>"]
+repository = "https://github.com/ferrole/downkit"
+keywords = ["download", "cli", "resume", "http"]
+categories = ["command-line-utilities", "network-programming"]
+readme = "README.md"
+
+[[bin]]
+name = "dk"
+path = "src/main.rs"
+
+# 只有 CLI 用得上的依赖都留在这个包里，downkit 库的依赖图不受影响。
+[dependencies]
+# 同时写版本号：发布时 path 会被去掉，改用 crates.io 上的 downkit。
+downkit = { version = "0.1", path = ".." }
+clap = { version = "4.6", features = ["derive"] }
+# 翻译文件在本包的 locales/，编译期 embed_locales! 嵌入。task-local 是给
+# web 框架按请求切语言用的，CLI 整个进程一种语言，不需要。
+anycms-i18n = { version = "0.2", default-features = false, features = [
+    "toml-backend",
+    "init",
+] }
+# 日志时间戳（本地时区）。
+chrono = { version = "0.4", default-features = false, features = ["clock"] }
+# Ctrl-C 优雅停机（第一次排空收尾，第二次立即退出）。
+ctrlc = "3.5"
+# 入队前校验下载地址与代理地址：库信任调用者，非法值在引擎里是 panic。
+url = "2"
+# 读数行按终端宽度截断，防止折行。
+terminal_size = "0.4"
+# 颜色能力检测：非终端 / NO_COLOR 时剥掉转义序列，Windows 上开启 VT
+# 或退回 wincon。与 clap 用同一个版本。
+anstream = "1.0"
+
+[dev-dependencies]
+# 集成测试里算期望的校验和。
+sha2 = "0.11"
+
+# 集成测试要给 dk 子进程发 SIGINT（Ctrl-C 停机流程）。
+[target.'cfg(unix)'.dev-dependencies]
+libc = "0.2"

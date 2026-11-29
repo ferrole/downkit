@@ -1,0 +1,60 @@
+[app]
+about = "Resumable HTTP downloader with an aria2-style console readout (powered by downkit)"
+
+[opts]
+urls = "URL(s) to download; each URL is a separate download"
+out = "File name of the downloaded file, relative to --dir (single download only)"
+dir = "Directory to store the downloaded file(s) [default: current directory]"
+input_file = "Download the URIs listed in FILE, one per line ('-' for stdin); an indented `key=value` line sets an option for the download above it: out, dir, header, sha256"
+jobs = "Maximum number of parallel downloads"
+cont = "Continue downloading a partially downloaded file (dk always resumes; kept for aria2 habits)"
+max_tries = "Number of tries per download; 0 means unlimited"
+user_agent = "Set user agent for http(s) downloads"
+header = "Append HEADER to the HTTP request header; repeatable"
+proxy = "Use a proxy server for all transfers (http://host:port); unset: honor HTTP_PROXY and friends"
+direct = "Ignore proxy environment variables and connect directly"
+sha256 = "Expected sha256 hex digest of the file, verified after the download (single download only)"
+summary_interval = "Interval in seconds to output a download progress summary; 0 suppresses it"
+download_result = "Whether to print the download results table: default or hide"
+quiet = "Make dk quiet (no console output)"
+lang = "Language of console messages and help, e.g. en or zh-CN [default: DK_LANG or the system locale]"
+help = "Show usage"
+version = "Print the version number"
+
+[err]
+no_url = "no URL given: pass URLs on the command line or use --input-file"
+out_multiple = "--out can only be used with a single download"
+sha256_multiple = "--sha256 can only be used with a single download"
+input_file = "failed to read --input-file %{path}: %{reason}"
+input_line = "%{path}:%{line}: %{reason}"
+bad_option = "expected `key=value`"
+orphan_option = "an option line has no download above it"
+unknown_option = "unsupported download option `%{key}` (supported: out, dir, header, sha256)"
+bad_header = "header must have the form `NAME: VALUE`: %{header}"
+not_url = "not an http(s) URL: %{value}"
+bad_sha256 = "sha256 must be 64 hex digits"
+dup_dest = "two downloads would write the same file: %{path}"
+bad_proxy = "--all-proxy must be an http:// or https:// proxy address: %{proxy}"
+bad_user_agent = "--user-agent must not contain control characters"
+
+[log]
+started = "GID#%{gid} - Download has started."
+complete = "Download complete: %{path}"
+failed = "GID#%{gid} - %{error}"
+shutdown = "Shutdown sequence commencing... Press Ctrl-C again for emergency shutdown."
+emergency = "Emergency shutdown sequence commencing..."
+not_complete = "Download GID#%{gid} not complete: %{path}"
+resume_hint = "dk will resume download if the same command is run again."
+
+[results]
+title = "Download Results:"
+legend = "Status Legend:"
+ok = "(OK):download completed."
+err = "(ERR):error occurred."
+inpr = "(INPR):download in-progress."
+
+[summary]
+title = " *** Download Progress Summary"
+as_of = " as of "
+tail = " *** "
+time_format = "%a %b %e %H:%M:%S %Y"

@@ -24,3 +24,11 @@ serde = { version = "1", features = ["derive"] }
 tokio = { version = "1", features = ["rt", "time"] }
 serde_json = "1"
 sha2 = "0.11"
+
+# `dk` 命令行是独立包 cli/（downkit-cli）：clap 等只有 CLI 用得上的依赖
+# 留在那边，本库的依赖图不受影响（Cargo 没有「仅 bin 可见」的依赖）。
+[workspace]
+members = ["cli"]
+# 根包存在时 Cargo 默认只操作根包：显式把 cli/ 纳入，日常 cargo build/test
+# 同时覆盖库与 dk。
+default-members = [".", "cli"]

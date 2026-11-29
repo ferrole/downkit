@@ -1,0 +1,61 @@
+# 控制台文案沿用 aria2 官方简体中文翻译的用词（下载结果 / 状态标识 / 下载完成…）。
+[app]
+about = "支持断点续传的 HTTP 下载器，控制台读数对齐 aria2（基于 downkit）"
+
+[opts]
+urls = "要下载的 URL，每个 URL 是一个独立的下载任务"
+out = "已下载文件的文件名，相对于 --dir 目录（仅限单个下载任务）"
+dir = "用于存储已下载文件的目录 [默认: 当前目录]"
+input_file = "下载 <文件> 中列出的地址，每行一个（“-”表示标准输入）；以空白开头的 `key=value` 行是其上一行下载的选项：out、dir、header、sha256"
+jobs = "最大并行下载数"
+cont = "继续下载仅部分完成的文件（dk 始终自动续传；保留此选项以兼容 aria2 的习惯）"
+max_tries = "设置重试次数。0 表示不限次数"
+user_agent = "为 http(s) 下载设置用户代理。"
+header = "附加 <报头> 到 HTTP 请求报头，可重复使用"
+proxy = "为所有传输使用代理服务器（http://host:port）；不指定时沿用 HTTP_PROXY 等环境变量"
+direct = "忽略代理环境变量，直接连接"
+sha256 = "期望的 sha256（64 位十六进制），下载完成后校验（仅限单个下载任务）"
+summary_interval = "设置下载进度摘要的输出间隔（秒）。设置 0 则禁止输出"
+download_result = "是否输出下载结果表：default 或 hide"
+quiet = "使 dk 保持静默（即不在控制台输出）。"
+lang = "控制台信息与帮助的语言，如 en、zh-CN [默认: DK_LANG 或系统语言]"
+help = "显示用法"
+version = "打印版本号"
+
+[err]
+no_url = "未提供 URL：请在命令行给出 URL，或使用 --input-file"
+out_multiple = "--out 只能用于单个下载任务"
+sha256_multiple = "--sha256 只能用于单个下载任务"
+input_file = "读取 --input-file %{path} 失败：%{reason}"
+input_line = "%{path}:%{line}：%{reason}"
+bad_option = "应为 `key=value`"
+orphan_option = "选项行上面没有下载项"
+unknown_option = "不支持此下载项选项 `%{key}`（支持：out、dir、header、sha256）"
+bad_header = "报头必须形如 `NAME: VALUE`：%{header}"
+not_url = "不是 http(s) 地址：%{value}"
+bad_sha256 = "sha256 必须是 64 位十六进制"
+dup_dest = "有两个下载任务要写同一个文件：%{path}"
+bad_proxy = "--all-proxy 必须是 http:// 或 https:// 代理地址：%{proxy}"
+bad_user_agent = "--user-agent 不能包含控制字符"
+
+[log]
+started = "GID#%{gid} - 下载已开始。"
+complete = "下载完成：%{path}"
+failed = "GID#%{gid} - %{error}"
+shutdown = "正在关闭程序…再次按 Ctrl-C 可强制关闭程序。"
+emergency = "正在紧急停止…"
+not_complete = "GID 为 %{gid} 的下载项未完成：%{path}"
+resume_hint = "再次运行相同的命令，dk 可继续该下载。"
+
+[results]
+title = "下载结果："
+legend = "状态标识："
+ok = "(OK):下载完成。"
+err = "(ERR):发生错误。"
+inpr = "(INPR):下载中。"
+
+[summary]
+title = " *** 下载进度摘要（截至 "
+as_of = ""
+tail = "）*** "
+time_format = "%Y-%m-%d %H:%M:%S"
